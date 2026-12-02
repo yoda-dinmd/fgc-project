@@ -39,17 +39,18 @@ kbd { font: inherit; border: 1px solid var(--line); border-bottom-width: 2px; pa
   background: var(--box); border: 4px solid #fff; outline: 2px solid #000;
   display: flex; gap: 3cqw; padding: 2.2cqw 3cqw; color: #fff;
   font-size: clamp(14px, 3.3cqw, 31px); line-height: 1.12;
+  overflow: hidden;
 }
 .dialog.top { top: 3.5%; bottom: auto; }
 .dialog.top ~ .toasts { top: auto; bottom: 2.5%; }
 #portrait { width: 13cqw; height: 13cqw; flex: none; image-rendering: pixelated; align-self: flex-start; border: 2px solid #fff3; background: #ffffff08; }
-.dmain { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.dmain { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .dname { margin: 0 0 .15em; color: var(--accent); font-size: .85em; letter-spacing: 1px; }
 .dtext { margin: 0; white-space: pre-wrap; }
 .dialog.narration .dtext { color: #f6f2e6; }
 .dmore { position: absolute; right: 2.2cqw; bottom: 1.2cqw; animation: bob .6s steps(2) infinite; }
 @keyframes bob { 50% { transform: translateY(4px); } }
-.dopts { display: flex; flex-direction: column; margin-top: .3em; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #fff6 transparent; }
+.dopts { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; margin-top: .3em; overflow-y: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #fff6 transparent; }
 .opt { display: flex; gap: .45em; text-align: left; background: none; border: 0; padding: .06em 0; color: #fff; line-height: 1.08; }
 .opt .cur { visibility: hidden; color: var(--accent); flex: none; }
 .opt.sel { color: var(--accent); }
@@ -175,6 +176,14 @@ summary { cursor: pointer; color: var(--accent); }
 .disclaimer { color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; margin-top: 20px; }
 .ractions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
+@media (max-width: 600px) {
+  .dialog { left: 2%; right: 2%; bottom: 3%; max-height: 94%; gap: 2.5cqw; padding: 2cqw 2.5cqw; overflow-y: auto; -webkit-overflow-scrolling: touch; align-items: flex-start; }
+  .dialog.top { top: 3%; bottom: auto; }
+  #portrait { width: 11cqw; height: 11cqw; }
+  .dmain { overflow: visible; }
+  .dopts { overflow: visible; flex: none; }
+  .opt { padding: .14em 0; }
+}
 @media (max-width: 520px) {
   html, body { font-size: 18px; }
   .wrap { padding: 8px 8px 24px; }
